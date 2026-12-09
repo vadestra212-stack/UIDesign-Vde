@@ -1,47 +1,70 @@
 ---
 name: ui-design-guardrails
-description: Sleek, Apple-grade studio UI/UX design system using zero-build HTML5/CSS3/Vanilla JS, ultra-clean frosted hairline navigation, staggered multi-column page transitions, two-tone punchy headlines with split-line text masking, interactive hover-preview indexes, inner-frame image parallax, magnetic buttons, ink ripples, directional underlines, subtle 3D depth, Inter typography, and high-contrast studio light/dark themes. Apply whenever designing, building, or styling web pages, app screens, or UI components.
+description: Apple-grade kinetic studio UI/UX design system using zero-build HTML5/CSS3/Vanilla ES6+ JS. Enforces frosted floating-pill navigation, detached mobile popover drawers, zero-overlap responsive orbital showcases, diagonal-to-bento mobile media walls, split two-tone headlines, smooth category filtering, studio product steppers, magnetic pill buttons, Inter typography, and fluid Light/Dark themes. Apply whenever designing, building, or refactoring web pages, portfolios, or UI components.
 ---
 
-# UI Design Guardrails (Responsive Web & App)
+# UI Design Guardrails (Apple-Grade Kinetic Studio)
 
-Build effortless, precision-crafted, Apple-grade studio interfaces using **zero-build semantic HTML5, modern CSS3, and Vanilla ES6+ JS** (no React, Vite, JSX, Vue, or external JS animation/icon libraries). Prioritize airy studio whitespace, punchy two-tone headlines, crisp photography, fluid kinetic motion, and feather-light elevation over heavy borders or boxy clutter.
+Build effortless, precision-crafted, Apple-grade studio interfaces using **zero-build semantic HTML5, modern CSS3, and Vanilla ES6+ JS** (no React, Vite, JSX, Vue, Tailwind CDN, or external JS animation/icon libraries). Fuse **Apple's material purity** (frosted glass, cool off-white/obsidian surfaces, whisper-soft elevation, `Inter` typography) with **60fps editorial kinetic choreography** across both desktop and mobile viewports.
 
-## 1. Hard Bans (Zero Tolerance)
-- **No Frameworks or Build Tools:** Output self-contained HTML, CSS, and Vanilla JS that runs immediately when opened in any browser.
-- **No Heavy 4–5 Line Stacked Headlines:** Never pile 4–5 lines of dense text into the hero title. Keep hero headlines punchy (**2 to 3 lines max, 6–10 words**) using **Two-Tone Contrast** (primary phrase in `--text-primary`, secondary phrase in `--text-muted`).
-- **No Heavy Borders or Over-Boxed Clutter:** Never wrap cards, forms, or text blocks in dark `1px` borders or muddy drop shadows. Use clean surface contrast (`#FFFFFF` cards on `#F5F5F7` canvas in Light Mode; `#161618` on `#0B0B0D` in Dark Mode) with whisper-soft ambient shadows (`0 8px 30px rgba(0, 0, 0, 0.04)`).
-- **No Slow or Plain Black Curtain Transitions:** Never use a plain single-block black screen or artificial `setTimeout` delays that freeze navigation. Page transitions must be fast (`360ms–420ms` total) and immediately reveal on `DOMContentLoaded` and `pageshow`.
-- **No Off-Topic Stock Photos or Fake Wireframes:** Never use irrelevant lifestyle/couple photos for technical/creative portfolios, and never draw fake wireframe boxes with placeholder lines (`---`), target circles, or gimmicky badges (`SCRUB`, `SHA-256`). Always use **domain-authentic Unsplash photography (`https://images.unsplash.com/...`)** matching the exact profession.
-- **No Generic Grid-Line Backgrounds or Foreground Card Scroll-Translate:** Never use CSS grid-line backgrounds, and never apply scroll-driven `translateY` parallax to foreground cards/text (prevents overlapping collisions). Only inner `<img>` elements inside `overflow: hidden` frames and subtle background watermarks may translate on scroll.
-- **No Unbalanced Grids or AI Slop Copy:** Never leave half-empty grid holes (e.g., 3 cards in a 2-column grid). Never use em dashes (`—`), exclamation marks in UI labels, sparkles (`✨`), placeholder names (*"John Doe"*), generic trope icons (rockets, lightbulbs, brain gears, shield checkmarks), or AI buzzwords (*"revolutionary"*, *"seamless"*, *"elevate"*, *"delve"*, *"menyelami"*, *"revolusioner"*, *"mulus"*, *"terdepan"*).
+---
 
-## 2. Sleek Frosted Navigation & Kinetic Multi-Column Page Transition
-- **Ultra-Clean Frosted Hairline Navbar (`.nav-bar`):** Full-width `position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 100` bar with translucent frosted glass (`backdrop-filter: saturate(180%) blur(20px)`), ultra-subtle bottom hairline (`1px solid var(--border-subtle)`), centered/balanced links (`13px–14px`, `font-weight: 500`), a smooth sliding active indicator (`translate3d`, `340ms cubic-bezier(0.16, 1, 0.3, 1)`), a clean brand monogram, an integrated magnetic Dark/Light toggle, and a clean mobile drawer (`< 768px`)—zero layout shift. Reserve `padding-top: clamp(96px, 12vh, 128px)` on the hero so everything sits comfortably below the bar.
+## 1. Zero-Tolerance Guardrails (Hard Bans)
+- **Zero-Build Self-Contained Output:** Deliver pure HTML, CSS, and Vanilla JS that executes immediately in any browser without bundlers or external JS dependencies.
+- **Punchy Two-Tone Headlines:** Never stack 4–5 lines of dense text in hero titles. Keep headlines concise (**2–3 lines max, 4–10 words**) using **Two-Tone Contrast** (primary phrase in `--text-primary`, secondary phrase in `--text-muted`).
+- **Surface Elevation Over Heavy Borders:** Never wrap cards, inputs, or blocks in dark `1px` borders or muddy drop shadows. Rely on clean tonal separation (`#FFFFFF` cards on `#F5F5F7` canvas in Light Mode; `#161618` on `#0B0B0D` in Dark Mode) with ambient shadows (`0 8px 30px rgba(0, 0, 0, 0.04)`).
+- **No Text-Card Scroll Collisions:** Never apply scroll-driven `translateY` parallax to foreground text blocks, forms, or CTA buttons. Restrict scroll transforms strictly to **media-only elements** (orbital rings, diagonal/bento walls, inner-frame `<img>` parallax) and subtle background watermarks (`opacity: 0.025`).
+- **Authentic Media & Human Copy:** Use domain-authentic photography (`https://images.unsplash.com/...`) or crisp UI mockups. Never use placeholder wireframes (`---`), gimmick badges (`SHA-256`), em dashes (`—`), exclamation marks in UI labels, sparkles (`✨`), generic trope icons (rockets, lightbulbs, brain gears), or AI buzzwords (*"revolutionary"*, *"seamless"*, *"elevate"*, *"delve"*, *"menyelami"*, *"revolusioner"*, *"mulus"*, *"terdepan"*).
+- **No Unbalanced Grids:** Never leave orphan grid holes (e.g., 3 cards in a 2-column row). Enforce `minmax(0, 1fr)` on all CSS Grid tracks.
+
+---
+
+## 2. Navigation Architecture & Mobile Drawer (Bug-Free)
+- **Micro Counter Preloader (`.preloader`, Optional on Landing):** Centered `44px × 44px` rounded-square monogram (`border-radius: 12px`) with a `JetBrains Mono` (`tabular-nums`) counter (`0` -> `100`) completing in `450ms–600ms`, fading/scaling out cleanly (`320ms cubic-bezier(0.16, 1, 0.3, 1)`).
+- **Frosted Floating-Pill Navbar (`.nav-bar`):**
+  - Fixed centered capsule: `position: fixed; top: 16px; left: 50%; transform: translateX(-50%); width: min(1120px, calc(100% - 32px)); height: 52px; border-radius: 9999px; z-index: 100`.
+  - Material: `background: var(--bg-glass); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border: 1px solid var(--border-subtle); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06)`.
+  - Entry animation: Smooth pill width/clip expansion (`520ms cubic-bezier(0.16, 1, 0.3, 1)`) synchronized with preloader exit.
+  - Content: Left monogram + wordmark, centered desktop links (`13px–14px`, `font-weight: 500`) with sliding active indicator, and right utility cluster (magnetic Dark/Light toggle, pill CTA `border-radius: 9999px`, and mobile menu trigger below `768px`). Reserve `padding-top: clamp(104px, 13vh, 136px)` on the hero.
+- **Detached Frosted Mobile Popover (`.nav-drawer` for `< 768px`):**
+  - **CRITICAL DOM RULE:** Render `.nav-drawer` and `.menu-backdrop` as **siblings outside `.nav-bar`** (never nested inside `.nav-bar`, which clips children via `overflow: hidden`).
+  - Positioning: `position: fixed; top: 78px; left: 16px; right: 16px; border-radius: 26px; z-index: 99` using the exact same frosted glass material (`blur(24px)`) and `box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12)`.
+  - Trigger & State: Use a two-line morphing hamburger button (`aria-expanded`) that rotates into an `×`. Animate drawer visibility with `transform-origin: top right`, `translate3d(0, -10px, 0) scale(0.96)` -> `translate3d(0, 0, 0) scale(1)`, `opacity`, and `visibility` (`340ms cubic-bezier(0.16, 1, 0.3, 1)`), staggering menu items by `40ms` (`--i`). Auto-close on link click, backdrop tap, or `Escape`.
 - **Kinetic 5-Column Page Transition (`.page-transition`):**
-  - Full-viewport overlay (`position: fixed; inset: 0; z-index: 999; pointer-events: none`) composed of **5 vertical tonal columns** (`--bg-elevated` with subtle `1px` hairline dividers), a centered destination title/monogram, and a thin `2px` accent progress bar.
-  - **Exit (Link Click):** Intercept internal `.html` links (excluding `#anchors`, `mailto:`, `tel:`, `_blank`, `download`). Stagger the 5 columns upward (`scaleY(0)` -> `scaleY(1)`, `transform-origin: bottom`, `35ms` stagger, `340ms cubic-bezier(0.76, 0, 0.24, 1)`), fade in the centered destination label, and navigate immediately (`~380ms` total).
-  - **Enter (Page Load & Back Button):** On `DOMContentLoaded` and `window.addEventListener('pageshow', ...)`, immediately stagger the 5 columns away (`scaleY(1)` -> `scaleY(0)`, `transform-origin: top`, `35ms` stagger) while page content settles (`translateY(14px)` -> `0`, `opacity: 0` -> `1`).
+  - Full-viewport overlay (`position: fixed; inset: 0; z-index: 999; pointer-events: none`) with 5 vertical tonal columns (`--bg-elevated`, `1px` dividers). Stagger exit (`35ms` stagger, `340ms cubic-bezier(0.76, 0, 0.24, 1)`) on internal `.html` clicks, and immediately reveal on `DOMContentLoaded` and `pageshow`.
 
-## 3. Kinetic Motion & Tactile Micro-Interactions
-- **Safe Cross-Page Delegation:** Guard optional DOM queries (`if (el)`) so secondary pages never throw `TypeError`. Bind `pointerdown`, `pointermove`, and `pointerover` via **event delegation** on `document` so dynamic filters, modals, and multi-page buttons always work. Set `pointer-events: none` on all decorative layers.
-- **Split-Line Text Masking (`.text-mask`):** Wrap display heading lines in `overflow: hidden; padding-bottom: 0.12em` spans and animate inner text from `translate3d(0, 105%, 0)` to `0` (`620ms cubic-bezier(0.16, 1, 0.3, 1)`) with `65ms` line stagger. Trigger above-the-fold lines immediately on load and lower lines via `IntersectionObserver`.
-- **Interactive Hover-Preview Case Index:** Arrange project/case lists as clean open rows separated by `1px` hairline dividers. Hovering or focusing a row smoothly crossfades and scales (`scale(1.05)` -> `1`) the matching high-res photograph inside a sleek adjacent preview frame without layout jump.
-- **Magnetic Buttons (`.magnetic`):** Gently pull pill-shaped primary buttons (`border-radius: 9999px`) and theme toggles toward the pointer (`±7px` outer, `±2.5px` inner label) using damped `requestAnimationFrame` lerping, springing back smoothly on leave.
-- **Ink Ripple (`.ripple-host`):** Spawn a soft radial ripple (`scale(0)` -> `scale(2.5)`, `opacity: 0.18` -> `0`, `480ms ease-out`) from exact click coordinates (`clientX - rect.left`, `clientY - rect.top`), removing the node on `animationend`.
-- **Directional Underlines (`.link-directional`):** Animate `1.5px` `::after` underlines (`scaleX(0)` -> `scaleX(1)`, `280ms cubic-bezier(0.16, 1, 0.3, 1)`) entering from `left` and exiting to `right`.
-- **Scroll Progress:** Include a `2px` GPU `scaleX` progress bar fixed along the top edge (`z-index: 101`).
+---
 
-## 4. Balanced Panorama Layout, Image Parallax & 3D Depth
-- **Above-the-Fold Panorama Balance:** Design the hero so the two-tone headline, concise 2-line intro, pill CTA buttons, and main visual showcase all fit harmoniously within the initial viewport (`100vh`) with generous breathing room (`max-width: 1240px`, side gutters `clamp(24px, 5vw, 64px)`, `96px–136px` vertical section spacing). Enforce `minmax(0, 1fr)` on all CSS Grid tracks and collapse cleanly to 1 column below `900px`.
-- **Inner-Frame Image Parallax (`.parallax-media`):** Wrap every `<img>` inside an `overflow: hidden` borderless frame (`border-radius: 20px`). Size the `<img>` to `width: 100%; height: 116%; object-fit: cover` and translate along Y (`translate3d(0, y, 0)` within `±24px`) on scroll in `requestAnimationFrame`.
-- **Subtle 3D Perspective:** Apply `perspective: 1200px; transform-style: preserve-3d` on the hero visual stage; drive damped pointer tilt (`rotateX` / `rotateY` within `±3.5deg`) with a single clean floating glass pill caption at `translateZ(22px)`.
-- **Restrained Background Atmosphere (`pointer-events: none`):** Inside `overflow: hidden` sections, keep ambient radial washes ultra-subtle and cap decorative typographic watermarks (`clamp(2.75rem, 6vw, 4.75rem)`, `opacity: 0.025`) so footers and forms remain completely clean.
-- **Motion Accessibility:** Disable parallax, 3D tilt, and magnetic offsets inside `@media (prefers-reduced-motion: reduce)`.
+## 3. Responsive Kinetic Layouts (Desktop & Mobile Parity)
+- **Split-Corner Hero & Zero-Overlap Orbital Ring (`.hero-orbital`):**
+  - *Desktop (`≥ 768px`):* Split two-tone display headlines across top-left and top-right anchors, framing a centered elliptical 3D ring of 6–8 borderless media cards (`border-radius: 16px`) driven by damped `requestAnimationFrame` rotation and pointer parallax.
+  - *Mobile (`< 768px`) Zero-Overlap Rule:* **Strictly forbid** orbital cards from overlapping hero text or CTA buttons. Stack vertically in flex flow:
+    1. Left-aligned two-tone headline (`clamp(2rem, 8.5vw, 2.75rem)`).
+    2. Concise subtitle and full-width/balanced pill CTA buttons (`min-height: 44px`, `position: relative; z-index: 5`).
+    3. Compact **Mobile Orbital Stage** (`height: 230px; margin-top: 28px`) placed **below** the CTA buttons with clamped radii (`rx: min(135px, 36vw)`, `ry: 38px`, card size `80px × 100px`) so all cards stay comfortably within screen bounds.
+- **Sticky Split & Diagonal-to-Bento Media Wall (`.diagonal-showcase`):**
+  - *Desktop (`≥ 768px`):* Pair a tilted multi-column card wall (`transform: rotate(-10deg)` inside `overflow: hidden`) translating in alternating vertical directions on scroll with a sticky editorial copy block.
+  - *Mobile (`< 768px`) No-Gap Rule:* Replace `rotate(-10deg)` walls (which create empty triangular dead zones) with a **2-column staggered bento grid** (`gap: 12px`, `border-radius: 16px`, subtle `±8px` alternating scroll parallax).
+- **Studio Product Stage & Numbered Pill Stepper (`.feature-stepper`):**
+  - Pair a high-contrast rounded studio frame (`border-radius: 24px`, `--bg-elevated`) displaying an interactive UI preview with a vertical sequence of steps separated by `1px solid var(--border-subtle)` hairlines. Prefix each step with a `JetBrains Mono` pill badge (`01`, `02`, `03`).
+- **Hover-Preview Case Index & Smooth Category Filtering:**
+  - Arrange case rows with `1px` hairline dividers that crossfade/scale (`scale(1.05)` -> `1`) matching imagery in an adjacent rounded frame on hover/focus.
+  - Animate category filter transitions (`All`, domain tags) smoothly using `opacity` and `transform: scale(0.96)` -> `scale(1)` (`300ms cubic-bezier(0.16, 1, 0.3, 1)`) rather than abrupt `display: none` snaps.
 
-## 5. Typography (`Inter`), Studio Light/Dark Theme & Form Craft
-- **Disciplined `Inter` Typography:** Load **only** `Inter` (`400;500;600;700`) and `JetBrains Mono` (`400;500`) via Google Fonts `<link>` in `<head>`. Enable `font-feature-settings: "cv02", "cv03", "cv04", "cv11"`. Size hero headings cleanly (`clamp(2.35rem, 4.2vw, 3.75rem)`, `font-weight: 600`–`700`, `letter-spacing: -0.035em`, `line-height: 1.08`, `text-wrap: balance`), body copy (`1rem–1.0625rem`, `line-height: 1.6`, `max-width: 52ch`, `text-wrap: pretty`), and `tabular-nums` on numbers. Write concise, direct human copy.
-- **Studio Dual Theme (Light/Dark Toggle, Defaulting to Sleek Studio Palette):** Persist theme in `localStorage` via CSS variables (`--bg-base`, `--bg-surface`, `--bg-elevated`, `--text-primary`, `--text-muted`, `--border-subtle`, `--accent`):
-  - *Studio Light Mode:* Apple-grade cool off-white canvas (`#F5F5F7`), pure crisp card surface (`#FFFFFF`), deep carbon ink (`#1D1D1F`), refined secondary ink (`#6E6E73`), subtle hairline (`rgba(0, 0, 0, 0.08)`), and vibrant precision accent (`#0066CC` studio blue or `#D95D24` burnt orange).
-  - *Studio Dark Mode:* Deep obsidian canvas (`#0B0B0D`), elevated graphite surface (`#161618`), crisp studio white ink (`#F5F5F7`), refined secondary ink (`#98989D`), subtle hairline (`rgba(255, 255, 255, 0.1)`), and high-contrast precision accent (`#2997FF` or `#F27A3A`).
-- **Clean Form Controls & Bespoke SVGs:** Style `<input>`, `<textarea>`, and `<select>` with `appearance: none`, custom SVG dropdown arrows, `14px 16px` padding, subtle borderless/hairline fills (`--bg-base` inside `--bg-elevated` panels), and clear `:focus-visible` accent rings. Craft minimal inline `<svg>` icons (`viewBox="0 0 24 24"`, `stroke-width="1.5"`, `currentColor`). Verify all interactive states (`:hover`, `:active`, `:focus-visible`, `disabled`, `error`) before finishing.
+---
+
+## 4. 60fps Fluid Physics, Micro-Interactions & Accessibility
+- **Safe Cross-Page Delegation:** Guard optional DOM queries (`if (el)`) and bind `pointerdown`, `pointermove`, and `pointerover` via **event delegation** on `document`. Keep decorative overlays `pointer-events: none`.
+- **Damped Spring Physics (`requestAnimationFrame`):** Use continuous exponential lerping (`current += (target - current) * 0.08`) for orbital motion, pointer tilt (`±3.5deg` inside `perspective: 1200px`), magnetic pill buttons (`±6px` outer, `±2px` inner label), and inner-frame `<img>` parallax (`height: 116%`, `±24px` Y-offset).
+- **Fast Mobile Scroll Reveals:** Configure `IntersectionObserver` with `rootMargin: "0px 0px -8% 0px"` so `.text-mask` headings (`620ms cubic-bezier(0.16, 1, 0.3, 1)`, `65ms` line stagger) and cards reveal promptly on touch scrolling.
+- **Tactile Feedback:** Add radial ink ripples (`480ms ease-out`) on `.ripple-host` pill buttons, directional `1.5px` underlines (`280ms`) on `.link-directional` text links, and a `2px` top scroll-progress bar (`z-index: 101`).
+- **Motion Accessibility:** Disable orbital rotation, scroll parallax, 3D tilt, and magnetic offsets inside `@media (prefers-reduced-motion: reduce)`.
+
+---
+
+## 5. Typography (`Inter`), Fluid Dual Theme & Form Craft
+- **Typography:** Load **only** `Inter` (`400;500;600;700`) and `JetBrains Mono` (`400;500`) via Google Fonts `<link>`. Enable `font-feature-settings: "cv02", "cv03", "cv04", "cv11"`. Set hero headings (`clamp(2.25rem, 4.5vw, 4rem)`, `font-weight: 600`–`700`, `letter-spacing: -0.035em`, `line-height: 1.06`, `text-wrap: balance`), body copy (`1rem–1.0625rem`, `line-height: 1.6`, `max-width: 52ch`, `text-wrap: pretty`), and `tabular-nums` on numbers.
+- **Fluid Studio Dual Theme:** Persist theme in `localStorage` via CSS variables and apply `transition: background-color 380ms cubic-bezier(0.16, 1, 0.3, 1), color 380ms ease, border-color 380ms ease` on `body`, `.nav-bar`, `.nav-drawer`, and surfaces so Light/Dark toggling glides smoothly:
+  - *Light Mode:* Canvas `--bg-base: #F5F5F7`, surface `--bg-surface: #FFFFFF`, glass `--bg-glass: rgba(255, 255, 255, 0.76)`, primary ink `--text-primary: #1D1D1F`, muted ink `--text-muted: #6E6E73`, hairline `--border-subtle: rgba(0, 0, 0, 0.08)`, accent `--accent: #0066CC`.
+  - *Dark Mode:* Canvas `--bg-base: #0B0B0D`, surface `--bg-surface: #161618`, glass `--bg-glass: rgba(22, 22, 24, 0.76)`, primary ink `--text-primary: #F5F5F7`, muted ink `--text-muted: #98989D`, hairline `--border-subtle: rgba(255, 255, 255, 0.1)`, accent `--accent: #2997FF`.
+- **Form Controls & Bespoke SVGs:** Style `<input>`, `<textarea>`, and `<select>` with `appearance: none`, custom SVG arrows, `14px 16px` padding, subtle `--bg-base` fills inside `--bg-surface` panels, and `:focus-visible` accent rings. Use minimal inline `<svg>` icons (`viewBox="0 0 24 24"`, `stroke-width="1.5"`, `currentColor`).
